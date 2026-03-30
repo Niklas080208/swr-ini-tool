@@ -1,0 +1,17 @@
+# devkitPro / Switch build outputs
+build.nx/
+*.elf
+*.nro
+*.nacp
+*.nso
+*.npdm
+*.nsp
+*.lst
+*.map
+
+# editor / OS
+.vscode/
+.idea/
+*~
+*.bak
+.DS_Store
