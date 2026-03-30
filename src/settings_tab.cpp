@@ -5,6 +5,7 @@
 
 #include "settings_tab.h"
 #include "file_browser.h"
+#include "i18n.h"
 #include "main_frame.h"
 #include "os_config_tab.h"
 
@@ -15,14 +16,13 @@ SettingsTab::SettingsTab()
 
     brls::Label *info = new brls::Label(
         brls::LabelStyle::DESCRIPTION,
-        "Select which INI file each OS tab reads and writes.\n"
-        "Changes take effect immediately.",
+        I18n::settingsIntro(),
         true
     );
     this->addView(info);
 
     // ── INI File Paths ──
-    this->addView(new brls::Header("INI File Paths"));
+    this->addView(new brls::Header(I18n::headerIniFilePaths()));
 
     addPathItem(OsTarget::ANDROID);
     addPathItem(OsTarget::LINUX);
@@ -35,7 +35,7 @@ void SettingsTab::addPathItem(OsTarget target)
     std::string currentPath = cfg.getPath(target);
     std::string label = std::string(AppConfig::getLabel(target)) + " INI";
 
-    std::string description = (target == OsTarget::LAKKA) ? "Tap to browse for an INI file" : "";
+    std::string description = (target == OsTarget::LAKKA) ? I18n::pathListDescriptionLakka() : "";
     brls::ListItem* item = new brls::ListItem(label, description);
     item->setValue(currentPath);
 
@@ -59,7 +59,7 @@ void SettingsTab::addPathItem(OsTarget target)
                 if (tab)
                     tab->reload(selectedPath);
 
-                brls::Application::notify("\uE14B  Path updated");
+                brls::Application::notify(I18n::notifyPathUpdated());
             }
         );
 

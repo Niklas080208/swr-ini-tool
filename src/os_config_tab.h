@@ -23,7 +23,7 @@ private:
     std::string osSection;
 
     void buildUI();
-    void buildErrorUI(const std::string& message);
+    void buildErrorUI(const std::string& title, const std::string& message);
     void saveAndNotify();
 
     // Create a toggle for a boolean key

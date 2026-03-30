@@ -9,6 +9,7 @@
 #include "settings_tab.h"
 #include "about_tab.h"
 #include "app_config.h"
+#include "i18n.h"
 #include "logo.h"
 
 OsConfigTab* MainFrame::osTabs[(int)OsTarget::COUNT] = {};
@@ -17,7 +18,7 @@ MainFrame::MainFrame() : TabFrame()
 {
     AppConfig& cfg = AppConfig::get();
 
-    this->setTitle(APP_TITLE);
+    this->setTitle(I18n::appTitle());
     brls::Image* headerIcon = new brls::Image(APP_ASSET("gui_icon.png"));
     headerIcon->setScaleType(brls::ImageScaleType::FIT);
     this->setIcon(headerIcon);
@@ -30,11 +31,11 @@ MainFrame::MainFrame() : TabFrame()
     this->addTab("Android", osTabs[(int)OsTarget::ANDROID]);
     this->addTab("Linux",   osTabs[(int)OsTarget::LINUX]);
     this->addTab("Lakka",   osTabs[(int)OsTarget::LAKKA]);
-    this->addTab("Settings", new SettingsTab());
+    this->addTab(I18n::tabSettings(), new SettingsTab());
 
     this->addSeparator();
 
-    this->addTab("About", new AboutTab());
+    this->addTab(I18n::tabAbout(), new AboutTab());
 }
 
 MainFrame::~MainFrame()

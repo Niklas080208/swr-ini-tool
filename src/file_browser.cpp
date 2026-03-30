@@ -4,6 +4,7 @@
 */
 
 #include "file_browser.h"
+#include "i18n.h"
 
 #include <dirent.h>
 #include <sys/stat.h>
@@ -78,7 +79,7 @@ std::vector<FileBrowser::DirEntry> FileBrowser::listDirectory(const std::string&
 void FileBrowser::navigate(const std::string& dir)
 {
     this->currentDir = dir;
-    this->setTitle("Select INI \u2014 " + dir);
+    this->setTitle(std::string(I18n::fileBrowserTitlePrefix()) + dir);
 
     // Create a fresh list (setContentView frees the old one)
     this->list = new brls::List();
@@ -89,7 +90,7 @@ void FileBrowser::navigate(const std::string& dir)
 
     if (entries.empty())
     {
-        brls::ListItem* emptyItem = new brls::ListItem("No .ini files found in " + dir);
+        brls::ListItem* emptyItem = new brls::ListItem(I18n::fileBrowserNoIni(dir));
         this->list->addView(emptyItem);
         return;
     }

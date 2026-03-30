@@ -17,11 +17,14 @@
 #include "main_frame.h"
 #include "logo.h"
 #include "app_config.h"
+#include "i18n.h"
 
 int main(int argc, char* argv[])
 {
+    I18n::init();
+
     // Init the app
-    if (!brls::Application::init("SWR INI Tool"))
+    if (!brls::Application::init(I18n::appTitle()))
     {
         brls::Logger::error("Unable to init Borealis application");
         return EXIT_FAILURE;
