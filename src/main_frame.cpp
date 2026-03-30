@@ -8,8 +8,8 @@
 #include "os_config_tab.h"
 #include "settings_tab.h"
 #include "about_tab.h"
-#include "logo.h"
 #include "app_config.h"
+#include "logo.h"
 
 OsConfigTab* MainFrame::osTabs[(int)OsTarget::COUNT] = {};
 
@@ -17,8 +17,10 @@ MainFrame::MainFrame() : TabFrame()
 {
     AppConfig& cfg = AppConfig::get();
 
-    // Header logo
-    this->setIcon(new Logo(LogoStyle::HEADER));
+    this->setTitle(APP_TITLE);
+    brls::Image* headerIcon = new brls::Image(APP_ASSET("gui_icon.png"));
+    headerIcon->setScaleType(brls::ImageScaleType::FIT);
+    this->setIcon(headerIcon);
 
     // OS configuration tabs — paths from config
     osTabs[(int)OsTarget::ANDROID] = new OsConfigTab("Android", cfg.getPath(OsTarget::ANDROID));

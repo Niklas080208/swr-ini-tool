@@ -9,7 +9,7 @@
 AboutTab::AboutTab()
 {
     // Logo
-    this->addView(new Logo(LogoStyle::ABOUT));
+    this->addView(new Logo());
 
     // Subtitle
     brls::Label *subTitle = new brls::Label(
