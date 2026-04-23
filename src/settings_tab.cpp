@@ -1,6 +1,6 @@
 /*
     SWR INI Tool - Switchroot INI Configuration Editor
-    Copyright (C) 2026 Switchroot
+    Copyright (C) 2026 NiklasCFW
 */
 
 #include "settings_tab.h"
